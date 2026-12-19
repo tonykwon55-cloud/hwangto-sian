@@ -191,15 +191,34 @@ dialog{border:0;padding:0;color:var(--ink)}dialog::backdrop{background:rgba(25,1
 .why .wh h2{font-size:42px;line-height:1.28}.wl h3{font-size:24px}.wl p{font-size:17px}
 @media(min-width:761px){.hint{left:77%}}
 @media(max-width:760px){.stage .cap{max-width:none}.cap h1,.cap h2{font-size:clamp(36px,11vw,46px)}.bar nav a{font-size:14px}.why .wh h2{font-size:33px}.hint{font-size:16px}}
+/* 핸드폰: 세 줄 메뉴 · 손가락 크기 · 가벼운 3D (컴퓨터 화면은 그대로) */
+.menu,.finger{display:none}
+@media(hover:none){.hint .finger{display:block}.hint svg:not(.finger){display:none}}
+.tap{animation:tp 1.6s ease-in-out infinite}@keyframes tp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:760px){
+ html{scroll-padding-top:60px}
+ .bar .in{height:60px;flex-wrap:nowrap;gap:0}.bar .brand{width:auto;font-size:20px;padding:12px 0}
+ .menu{display:grid;place-content:center;gap:6px;margin-left:auto;width:52px;height:52px;margin-right:-10px;background:none;border:0;padding:0}
+ .menu i{display:block;width:24px;height:3px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
+ .menu[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}.menu[aria-expanded=true] i:nth-child(2){opacity:0}.menu[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+ .bar nav{display:none;position:absolute;top:60px;left:0;right:0;background:rgba(24,13,7,.98);flex-direction:column;gap:0;padding:4px 20px 16px;border-top:1px solid #4a3426}
+ .bar.open nav{display:flex}
+ .bar nav a{font-size:19px;padding:14px 0;border-bottom:1px solid #3a281c}.bar nav a:last-child{border:0}
+ .stage{height:100vh;height:100svh}.walk{height:640vh}
+ .stage .cap{bottom:96px}.tools3{bottom:20px}.tools3 button{padding:12px 16px;min-height:48px}
+ .cap .btn{min-height:52px;padding:14px 28px}
+ .src a,footer a{display:inline-block;padding:8px 2px}
+ .btn.small{min-height:44px;padding:9px 14px}footer button{min-height:48px}
+}
 </style>
 </head>
 <body>
 <main id="site">
-  <header class="bar"><div class="in"><a class="brand" href="#walk">○○ 황토방</a><nav id="nav"><a href="#earth">황토방이 좋은 이유</a><a href="#yoga">요가가 좋은 이유</a><a href="#about">공간과 수업</a><a href="#booking">예약</a><a href="#visit">오시는 길과 문의</a></nav></div></header>
+  <header class="bar"><div class="in"><a class="brand" href="#walk">○○ 황토방</a><button type="button" class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><i></i><i></i><i></i></button><nav id="nav"><a href="#earth">황토방이 좋은 이유</a><a href="#yoga">요가가 좋은 이유</a><a href="#about">공간과 수업</a><a href="#booking">예약</a><a href="#visit">오시는 길과 문의</a></nav></div></header>
   <section class="walk" id="walk" aria-label="사진이 걸린 3D 황토방 둘러보기">
     <div class="stage" id="stage">
       <canvas id="room" aria-hidden="true"></canvas>
-      <button type="button" class="hint" id="hint"><svg viewBox="0 0 48 92" width="48" height="92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="2" width="26" height="42" rx="13"/><path class="wheel" d="M24 11v8"/><path class="a1" d="M13 56l11 10 11-10"/><path class="a2" d="M13 72l11 10 11-10"/></svg><span class="m">마우스 휠을 아래로 굴려<br>방 안으로 들어오세요</span><span class="t">화면을 위로 밀어<br>방 안으로 들어오세요</span></button>
+      <button type="button" class="hint" id="hint"><svg viewBox="0 0 48 92" width="48" height="92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="2" width="26" height="42" rx="13"/><path class="wheel" d="M24 11v8"/><path class="a1" d="M13 56l11 10 11-10"/><path class="a2" d="M13 72l11 10 11-10"/></svg><svg class="finger" viewBox="0 0 48 92" width="48" height="92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="a2" d="M13 30l11-10 11 10"/><path class="a1" d="M13 46l11-10 11 10"/><circle class="tap" cx="24" cy="74" r="12"/></svg><span class="m">마우스 휠을 아래로 굴려<br>방 안으로 들어오세요</span><span class="t">화면을 위로 밀어<br>방 안으로 들어오세요</span></button>
       <div class="cap" data-from="-1" data-to=".055"><h1>흙방의 온기 속으로<br>걸어 들어오세요</h1><p>황토방에서 쉬고, 그 안에서 요가를 배웁니다.</p><a class="btn" href="#booking">예약하기</a></div>
       <div class="cap" data-from=".085" data-to=".17"><h2>황토방</h2><p>흙벽과 나무, 창으로 드는 빛</p></div>
       <div class="cap" data-from=".5" data-to=".59"><h2>요가</h2><p>처음인 분도 따라올 수 있는 속도로</p></div>
@@ -320,7 +339,11 @@ function drawBook(){
 $('#bookForm').addEventListener('click',e=>{const b=e.target.closest('.opt,.kind');if(!b)return;
  if(b.dataset.kind){pick.kind=b.dataset.kind;pick.time=''}if(b.dataset.date){pick.date=b.dataset.date;pick.time=''}if(b.dataset.time)pick.time=b.dataset.time;
  say($('#bookMsg'),'');drawBook();const f=document.querySelector('#week [aria-pressed=true]');if(f)f.focus()});
-new IntersectionObserver(e=>{$('.mbtn').style.visibility=e[0].isIntersecting?'hidden':''},{rootMargin:'-30% 0px -30% 0px'}).observe($('#booking'));
+{const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$('.mbtn').style.visibility=vis.size?'hidden':''},{rootMargin:'-30% 0px -30% 0px'});io.observe($('#booking'));io.observe($('#walk'))}
+/* 세 줄 메뉴 (핸드폰) */
+{const bar=$('.bar'),mb=$('#menuBtn'),set=o=>{bar.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')};
+ mb.onclick=()=>set(!bar.classList.contains('open'));$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(!e.target.closest('.bar'))set(false)})}
 document.querySelectorAll('a[data-go]').forEach(a=>a.addEventListener('click',()=>{pick.kind=a.dataset.go;pick.time='';say($('#bookMsg'),'');drawBook()}));
 const say=(el,t,err)=>{el.textContent=t;el.classList.toggle('err',!!err)};
 const okPhone=s=>/^0\d{8,10}$/.test(digits(s));
@@ -398,8 +421,10 @@ caption(0);
 el('#hint').onclick=()=>scrollTo({top:walk.offsetTop+(walk.offsetHeight-innerHeight)*.125,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 try{
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
- const R=new T.WebGLRenderer({canvas:el('#room'),antialias:true,powerPreference:'low-power'});
- R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.45;
+ /* 핸드폰은 가볍게: 계단 다듬기 끔 · 화소 1.25배까지 · 사진은 작게, 가까운 것만 */
+ const PHONE=matchMedia('(hover:none) and (pointer:coarse)').matches||innerWidth<=760;
+ const R=new T.WebGLRenderer({canvas:el('#room'),antialias:!PHONE,powerPreference:'low-power'});
+ R.setPixelRatio(Math.min(devicePixelRatio,PHONE?1.25:1.5));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.45;
  const S=new T.Scene();S.background=new T.Color(0x2a1a0e);S.fog=new T.Fog(0x3a2413,9,36);
  const C=new T.PerspectiveCamera(55,1,.1,60);
  const W=3.7,H=3.9,GAP=2.7,ROOM=GAP*10+3,END=-(ROOM*2+7);
@@ -451,7 +476,7 @@ try{
   g.add(new T.Mesh(new T.BoxGeometry(w+.12,h+.12,.06),wood));
   const m=new T.MeshBasicMaterial({color:0xb07a48,toneMapped:false}),f=new T.Mesh(new T.PlaneGeometry(w,h),m);f.position.z=.035;f.userData.i=i;g.add(f);
   g.userData={s,w,z};g.position.set(0,1.72+((row*7+k)%3-1)*.12,z);S.add(g);panels.push({g,f,m,p,w,h,z,on:false})});
- const load=q=>{q.on=true;loader.load(src(q.p.id,Math.round(q.w*330),Math.round(q.h*330)),t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;q.m.map=t;q.m.color.set(0xffffff);q.m.needsUpdate=true;wake()},undefined,()=>{})};
+ const load=q=>{q.on=true;loader.load(src(q.p.id,Math.round(q.w*(PHONE?220:330)),Math.round(q.h*(PHONE?220:330))),t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;q.m.map=t;q.m.color.set(0xffffff);q.m.needsUpdate=true;wake()},undefined,()=>{})};
 
  /* 필요할 때만, 초당 30장까지만 그려 CPU와 배터리를 아낍니다 */
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -459,8 +484,8 @@ try{
  const START=3.2,STOP=END+7.4;
  function draw(){const z=START+(STOP-START)*cur;C.position.set(Math.sin(cur*19)*.32,1.62,z);
   const e=Math.min(1,Math.max(0,(cur-.9)/.08));C.rotation.set(cy*.05,(-cx*.12-Math.sin(cur*19)*.1)*(1-e*.6),0,'YXZ');
-  lamp.position.set(0,2.9,z-3.5);for(const q of panels)if(!q.on&&q.z<z+2&&q.z>z-17)load(q);R.render(S,C)}
- function tick(t){raf0=0;if(el('#site').hidden||document.hidden)return;if(t-last<32){raf0=requestAnimationFrame(tick);return}last=t;
+  lamp.position.set(0,2.9,z-3.5);for(const q of panels)if(!q.on&&q.z<z+2&&q.z>z-(PHONE?12:17))load(q);R.render(S,C)}
+ function tick(t){raf0=0;if(el('#site').hidden||document.hidden)return;if(t-last<(PHONE?40:32)){raf0=requestAnimationFrame(tick);return}last=t;
   const p=progress();const k=calm?1:.16;cur+=(p-cur)*k;cx+=(mx-cx)*k;cy+=(my-cy)*k;caption(p);draw();
   if(Math.abs(p-cur)>.0002||Math.abs(mx-cx)+Math.abs(my-cy)>.004)raf0=requestAnimationFrame(tick);else cur=p}
  function wake(){if(!raf0&&walk.getBoundingClientRect().bottom>0)raf0=requestAnimationFrame(tick)}
