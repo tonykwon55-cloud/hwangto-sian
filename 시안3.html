@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>황토방 요가 시안 3</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{--ink:#231b17;--soft:#6b605a;--stone:#efeeec;--line:#d2cdc8;--clay:#9c4a22;--clay-d:#7a3716;--room:#2a1d15}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:"Gowun Batang","Batang",serif;font-weight:400;letter-spacing:-.035em;line-height:1.4;text-wrap:balance}
+h2{font-size:34px}h3{font-size:17px;font-weight:700}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:1080px;margin:0 auto;padding:0 44px}
+.btn{display:inline-block;border:1px solid var(--clay);background:var(--clay);color:#fff;padding:13px 26px;font-weight:600;text-decoration:none;border-radius:3px;white-space:nowrap}
+.btn:hover{background:var(--clay-d)}
+.btn.line{background:none;color:var(--ink);border-color:#a79e97}.btn.line:hover{background:var(--stone)}
+.btn.small{padding:5px 12px;font-size:14px}
+.btn.danger{background:none;border-color:transparent;color:#a02c1c;padding:5px 6px}
+.ph{position:relative;background:#b5693f;overflow:hidden}
+.ph figcaption{position:absolute;right:0;bottom:0;background:rgba(25,17,12,.78);color:#fff;font-size:13px;padding:3px 10px;line-height:1.5}
+/* 첫 화면 */
+.hero{position:relative;height:min(760px,92vh);min-height:560px;background:var(--room);color:#fff}
+.hero .ph{position:absolute;inset:0;background:var(--room)}
+.hero .ph img{object-position:50% 60%}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,16,10,.62) 0,rgba(25,16,10,.18) 32%,rgba(25,16,10,.3) 52%,rgba(25,16,10,.88) 100%)}
+.hero figcaption{z-index:1}
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:30px;padding-top:26px}
+.brand{font:700 23px "Gowun Batang","Batang",serif;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:26px}.top nav a{color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.say{position:absolute;z-index:2;left:0;right:0;bottom:60px}
+.say h1{font-size:54px;line-height:1.3}
+.say p{font-size:18px;margin:14px 0 26px}
+/* 이런 분께 */
+.who{padding:104px 0 96px}
+.who .in{display:grid;grid-template-columns:200px 1fr;gap:40px}
+.who h2{font-size:20px;letter-spacing:-.02em;line-height:1.6}
+.who ul{list-style:none;margin:0;padding:0;font:400 29px/1.5 "Gowun Batang","Batang",serif;letter-spacing:-.03em}
+.who li+li{margin-top:14px}
+/* 공간과 수업 */
+.rooms .in{display:grid;grid-template-columns:1.18fr 1fr;gap:44px;align-items:start}
+.rooms .ph{height:520px}.rooms article:last-child{padding-top:110px}.rooms article:last-child .ph{height:410px}
+.rooms h2{margin:22px 0 6px;font-size:28px}
+.rooms p{color:var(--soft)}
+dl{margin:16px 0 0}dl div{display:flex;gap:16px;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right}
+/* 예약 */
+.book{background:var(--stone);margin-top:110px;padding:88px 0}
+.lead{color:var(--soft);margin-top:6px}
+.weekbox{overflow-x:auto;margin:26px 0 0;padding:3px}
+.week{border-collapse:collapse;width:100%;min-width:640px;table-layout:fixed}
+.week th{font-weight:400;font-size:14px;color:var(--soft);padding:4px;line-height:1.35}
+.week thead b{display:block;font:400 24px "Gowun Batang","Batang",serif;color:var(--ink)}
+.week thead th:first-child{width:76px}
+.week tbody th{text-align:left;font-size:15px;color:var(--ink);font-weight:600;padding-left:0}
+.week .cap{font-size:16px;font-weight:700;padding:22px 0 8px}.week .cap span{font-weight:400;color:var(--soft);font-size:14px;margin-left:8px}
+.week td{padding:0;border:1px solid var(--line);background:#fff}
+.opt{width:100%;height:48px;border:0;background:none;font-size:14px;display:block}
+.opt.low{color:var(--clay);font-weight:700}
+.opt:hover:not(:disabled){background:#f3e3d8}
+.opt[aria-pressed=true],.opt[aria-pressed=true]:hover{background:var(--clay);color:#fff;font-weight:700}
+.opt:disabled{background:#f3f2f0;color:#79706a}
+.opt:focus-visible{outline-offset:-3px}
+.pick{margin-top:34px;display:grid;grid-template-columns:1fr 1.2fr 92px auto;gap:14px;align-items:end}
+.pick .sum,.pick .msg{grid-column:1/-1}
+.sum{font:400 23px "Gowun Batang","Batang",serif;letter-spacing:-.03em}
+label>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #a79e97;border-radius:3px;background:#fff;padding:11px 12px;min-height:50px}
+textarea{min-height:130px;resize:vertical}
+.msg{font-weight:600;color:#2f5a3c;min-height:1.7em}.msg.err{color:#a02c1c}
+/* 오시는 길, 문의 */
+.visit{padding:96px 0}
+.visit .in{display:grid;grid-template-columns:1fr 1.15fr;gap:60px}
+.visit form{display:grid;gap:16px;justify-items:start}.visit label{width:100%}
+.visit h2{margin-bottom:18px}
+footer{background:var(--room);color:#e6dbd2;padding:36px 0;font-size:14px}
+footer .in{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer a{color:#fff}
+footer button{background:none;border:1px solid #8f7c6e;color:#fff;border-radius:3px;padding:8px 16px}
+.mbtn{display:none}
+/* 운영자 */
+#admin{padding:34px 0 80px}
+.ahead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ahead h2{margin-right:auto;font-size:28px}
+.note{background:var(--stone);padding:10px 14px;margin-top:16px;font-size:15px}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:22px 0 18px}
+.tabs button{border:0;background:none;padding:10px 0;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--clay)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+.col h3{padding-bottom:10px;border-bottom:2px solid var(--ink)}.col h3 span{color:var(--clay)}
+.card{padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px}.card p{font-size:14px;color:var(--soft);line-height:1.55}
+.card .time{color:var(--clay);font-weight:600;font-size:15px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.group h3{margin-bottom:8px}.empty{color:var(--soft);font-size:15px;padding-top:12px}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.row small,.mem small{color:var(--soft);font-size:14px}.row .acts,.mem .acts{margin:0}
+.st{font-size:14px;font-weight:600;margin-left:8px;color:var(--clay)}.st.off{color:var(--soft)}
+.form{display:grid;grid-template-columns:1fr 1.2fr 1.1fr 84px auto;gap:12px;align-items:end;margin-bottom:22px}
+.tools{margin-bottom:14px}.tools input{max-width:340px}
+.mem{display:grid;grid-template-columns:1.2fr 1fr auto;gap:22px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.pips{display:flex;gap:3px;margin-top:5px}.pips i{height:6px;flex:1;background:#e2deda}.pips i.on{background:var(--ink)}.few .pips i.on{background:var(--clay)}
+@media(max-width:760px){
+ .in{padding:0 20px}.top{padding-top:20px}.top nav{display:none}.say{bottom:48px}.say h1{font-size:37px}.say p{font-size:17px}h2{font-size:27px}
+ .who{padding:68px 0}.who .in,.rooms .in,.visit .in,.pick,.board,.mem,.row{grid-template-columns:1fr}.who .in{gap:16px}.who ul{font-size:23px}
+ .rooms .ph,.rooms article:last-child .ph{height:340px}.rooms article:last-child{padding-top:0}
+ .book{margin-top:72px;padding:64px 0}.visit{padding:64px 0}.form{grid-template-columns:1fr 1fr}
+ .week thead th:first-child,.week tbody tr>th[scope=row]{position:sticky;left:0;background:var(--stone);z-index:1;width:58px}
+ .mbtn{display:block;position:sticky;bottom:0;z-index:4;text-align:center;border-radius:0;padding:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="site">
+  <section class="hero">
+    <figure class="ph"><img src="https://images.unsplash.com/photo-1687783615494-b4a1f1af8b58?w=1600&q=72&auto=format&fit=crop" alt="저녁 햇살이 드는 나무 천장 방에 요가 매트가 줄지어 놓인 모습" fetchpriority="high"><figcaption>예시 사진</figcaption></figure>
+    <div class="top in"><div class="brand">○○ 황토방</div><nav id="nav"><a href="#about">공간과 수업</a><a href="#booking">예약</a><a href="#visit">오시는 길과 문의</a></nav></div>
+    <div class="say"><div class="in"><h1>흙방의 온기 속에서<br>천천히, 요가</h1><p>황토방에서 쉬고, 그 안에서 요가를 배웁니다.</p><a class="btn" href="#booking">수업 예약</a></div></div>
+  </section>
+
+  <section class="who"><div class="in"><h2>이런 분과<br>잘 맞습니다</h2><ul><li>요가가 처음이라 망설이는 분</li><li>붐비지 않는 곳에서 배우고 싶은 분</li><li>따뜻한 방에서 조용히 쉬고 싶은 분</li></ul></div></section>
+
+  <section class="rooms" id="about"><div class="in">
+    <article><figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1541804640416-83fc6c42eb18?w=1000&q=72&auto=format&fit=crop" alt="붉은 흙벽 안쪽으로 깊게 난 작은 나무 창"><figcaption>예시 사진</figcaption></figure>
+      <h2>황토방 이용</h2><p>흙으로 마감한 방에서 쉬어 가세요. 가족이나 친구와 함께 예약할 수 있습니다.</p>
+      <dl><div><dt>시간</dt><dd>11시, 13시, 15시, 17시</dd></div><div><dt>정원</dt><dd>시간마다 4명</dd></div><div><dt>요금</dt><dd>입력 예정</dd></div></dl></article>
+    <article><figure class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1763004871583-4183d64096b1?w=900&q=72&auto=format&fit=crop" alt="창으로 든 햇살 아래 말아서 세워 둔 요가 매트 두 개"><figcaption>예시 사진</figcaption></figure>
+      <h2>요가 수업</h2><p>매트를 펴고 호흡부터 시작합니다. 처음인 분도 따라올 수 있는 속도로 진행합니다.</p>
+      <dl><div><dt>시간</dt><dd>10시, 19시 30분</dd></div><div><dt>정원</dt><dd>수업마다 8명</dd></div><div><dt>수강료</dt><dd>입력 예정</dd></div></dl></article>
+  </div></section>
+
+  <section class="book" id="booking"><div class="in">
+    <h2>이번 주 빈자리</h2><p class="lead">원하는 칸을 누르고 신청하세요. 운영자가 확인한 뒤 확정합니다.</p>
+    <form id="bookForm"><div class="weekbox" id="week"></div>
+      <div class="pick"><p class="sum" id="sum"></p>
+        <label><span>이름</span><input name="name" required maxlength="20" autocomplete="off"></label>
+        <label><span>전화번호</span><input name="phone" required inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off"></label>
+        <label><span>인원</span><select name="count"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></label>
+        <button class="btn">예약 신청</button><p class="msg" id="bookMsg" role="status"></p></div>
+    </form>
+  </div></section>
+
+  <section class="visit" id="visit"><div class="in">
+    <div><h2>오시는 길</h2><dl><div><dt>주소</dt><dd>입력 예정</dd></div><div><dt>주차</dt><dd>입력 예정</dd></div><div><dt>전화</dt><dd>입력 예정</dd></div><div><dt>준비물</dt><dd>편한 옷, 수건</dd></div></dl></div>
+    <form id="askForm"><h2 style="margin:0">문의하기</h2>
+      <label><span>이름</span><input name="name" required maxlength="20" autocomplete="off"></label>
+      <label><span>전화번호</span><input name="phone" required inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="off"></label>
+      <label><span>문의 내용</span><textarea name="text" required maxlength="500"></textarea></label>
+      <button class="btn">문의 보내기</button><p class="msg" id="askMsg" role="status"></p></form>
+  </div></section>
+  <a class="btn mbtn" href="#booking">수업 예약</a>
+  <footer><div class="in"><div>○○ 황토방, 사업자 정보 입력 예정<br>시안 3입니다. 시간과 정원은 예시이고 사진은 Unsplash의 예시 사진이에요. <a href="시안1.html">시안 1</a> <a href="시안2.html">시안 2</a></div><button id="toAdmin">운영자 화면</button></div></footer>
+</main>
+
+<main id="admin" hidden><div class="in">
+  <div class="ahead"><h2>운영자 화면</h2><button class="btn line small" id="reset">예시 자료로 되돌리기</button><button class="btn line small" id="toSite">손님 화면으로</button></div>
+  <p class="note">실제 홈페이지에서는 로그인한 운영자만 볼 수 있는 화면입니다.</p>
+  <div class="tabs" role="tablist" id="tabs"></div><p class="msg" id="adminMsg" role="status"></p><div id="panel"></div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND={room:{label:'황토방 이용',cap:4,times:['11:00','13:00','15:00','17:00']},yoga:{label:'요가 수업',cap:8,times:['10:00','19:30']}};
+const ST={wait:'확인 대기',ok:'확정',done:'방문 완료',off:'취소'};
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const nice=s=>{const d=new Date(s+'T00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'};
+const digits=s=>s.replace(/\D/g,'');
+const fmt=s=>{const d=digits(s);return d.length===11?d.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3'):d.length===10?d.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'):s};
+const KEY='hwangto-draft-3';
+const seed=()=>({id:100,
+ bookings:[
+  {id:1,kind:'yoga',date:day(0),time:'19:30',name:'예시회원 가',phone:'010-0000-0001',count:1,st:'ok'},
+  {id:2,kind:'yoga',date:day(0),time:'19:30',name:'예시손님 나',phone:'010-0000-0002',count:2,st:'wait'},
+  {id:3,kind:'room',date:day(1),time:'13:00',name:'예시손님 다',phone:'010-0000-0003',count:4,st:'ok'},
+  {id:4,kind:'yoga',date:day(1),time:'10:00',name:'예시회원 라',phone:'010-0000-0004',count:1,st:'wait'}],
+ members:[
+  {id:11,name:'예시회원 가',phone:'010-0000-0001',left:7,until:day(40)},
+  {id:12,name:'예시회원 라',phone:'010-0000-0004',left:2,until:day(21)},
+  {id:13,name:'예시회원 마',phone:'010-0000-0005',left:10,until:day(5)}],
+ asks:[{id:21,name:'예시손님 바',phone:'010-0000-0006',text:'요가가 처음인데 들을 수 있나요? 매트를 가져가야 하나요?',date:day(0),done:false}]});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+db=db||seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const left=(k,d,t)=>KIND[k].cap-db.bookings.filter(b=>b.kind===k&&b.date===d&&b.time===t&&b.st!=='off').reduce((a,b)=>a+b.count,0);
+const past=(d,t)=>new Date(d+'T'+t)<=new Date();
+
+let pick={kind:'yoga',date:day(1),time:''},tab='today',q='';
+function drawBook(){
+ const ds=[0,1,2,3,4,5,6].map(day),w=d=>'일월화수목금토'[new Date(d+'T00:00').getDay()];
+ const cell=(k,d,t)=>{const l=left(k,d,t),x=past(d,t),on=pick.kind===k&&pick.date===d&&pick.time===t,s=x?'지남':l<1?'마감':l+'자리';return `<td><button type="button" class="opt ${!x&&l>0&&l<=2?'low':''}" data-kind="${k}" data-date="${d}" data-time="${t}" ${x||l<1?'disabled':''} aria-pressed="${on}" aria-label="${KIND[k].label} ${nice(d)} ${t} ${s}">${s}</button></td>`};
+ $('#week').innerHTML=`<table class="week"><thead><tr><th></th>${ds.map((d,i)=>`<th scope="col">${i?w(d):'오늘'}<b>${+d.slice(8)}</b></th>`).join('')}</tr></thead><tbody>${['yoga','room'].map(k=>`<tr><th class="cap" colspan="8">${KIND[k].label}<span>정원 ${KIND[k].cap}명</span></th></tr>`+KIND[k].times.map(t=>`<tr><th scope="row">${t}</th>${ds.map(d=>cell(k,d,t)).join('')}</tr>`).join('')).join('')}</tbody></table>`;
+ $('#sum').textContent=pick.time?`${KIND[pick.kind].label}, ${nice(pick.date)} ${pick.time}`:'위에서 시간을 골라 주세요';
+}
+$('#bookForm').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+ if(b.dataset.kind){pick.kind=b.dataset.kind;pick.time=''}if(b.dataset.date){pick.date=b.dataset.date;pick.time=''}if(b.dataset.time)pick.time=b.dataset.time;
+ say($('#bookMsg'),'');drawBook();const f=document.querySelector('#week [aria-pressed=true]');if(f)f.focus()});
+const say=(el,t,err)=>{el.textContent=t;el.classList.toggle('err',!!err)};
+const okPhone=s=>/^0\d{8,10}$/.test(digits(s));
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$('#bookMsg'),n=+f.count.value;
+ if(!pick.time)return say(m,'시간을 먼저 골라 주세요.',1);
+ if(!f.name.value.trim())return say(m,'이름을 입력해 주세요.',1);
+ if(!okPhone(f.phone.value))return say(m,'전화번호를 다시 확인해 주세요.',1);
+ const l=left(pick.kind,pick.date,pick.time);if(n>l)return say(m,`남은 자리가 ${l}자리예요. 인원을 줄이거나 다른 시간을 골라 주세요.`,1);
+ db.bookings.push({id:++db.id,...pick,name:f.name.value.trim(),phone:fmt(f.phone.value),count:n,st:'wait'});save();
+ say(m,`${nice(pick.date)} ${pick.time} 예약을 신청했습니다.`);pick.time='';f.reset();drawBook()});
+$('#askForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$('#askMsg');
+ if(!f.name.value.trim()||!f.text.value.trim())return say(m,'이름과 문의 내용을 입력해 주세요.',1);
+ if(!okPhone(f.phone.value))return say(m,'전화번호를 다시 확인해 주세요.',1);
+ db.asks.unshift({id:++db.id,name:f.name.value.trim(),phone:fmt(f.phone.value),text:f.text.value.trim(),date:day(0),done:false});save();f.reset();say(m,'문의를 보냈습니다.')});
+
+const member=ph=>db.members.find(m=>digits(m.phone)===digits(ph));
+const B=(act,id,t,c='line')=>`<button class="btn small ${c}" data-act="${act}" data-id="${id}">${t}</button>`;
+function bRow(b){const m=member(b.phone);return `<div class="card"><div class="time">${nice(b.date)} ${b.time}</div><b>${esc(b.name)}</b> ${b.count}명${b.st==='off'?'<span class="st off">취소</span>':''}<p>${KIND[b.kind].label}<br>${esc(b.phone)}${m?`<br>회원, ${m.left}회 남음`:''}</p><div class="acts">${b.st==='wait'?B('ok',b.id,'확정',''):''}${b.st==='ok'?B('done',b.id,'방문 완료',''):''}${!m&&b.st!=='off'?B('join',b.id,'회원 등록'):''}${b.st==='wait'||b.st==='ok'?B('off',b.id,'취소','danger'):''}</div></div>`}
+function mRow(m){const few=m.left<=2,out=m.until<day(0),soon=m.until<=day(7);return `<div class="mem ${few?'few':''}"><div><b>${esc(m.name)}</b>${out?'<span class="st">기간 만료</span>':soon?'<span class="st">곧 만료</span>':few?'<span class="st">횟수 부족</span>':''}<br><small>${esc(m.phone)}<br>${nice(m.until)}까지</small></div><div>${m.left}회 남음<div class="pips" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<m.left?'on':''}"></i>`).join('')}</div></div><div class="acts">${m.left>0?B('use',m.id,'출석'):''}${B('renew',m.id,'10회 연장')}</div></div>`}
+function aRow(a){return `<div class="row"><div class="when"><small>${nice(a.date)}</small></div><div><b>${esc(a.name)}</b> <small>${esc(a.phone)}</small><span class="st ${a.done?'off':'wait'}">${a.done?'답변 완료':'답변 필요'}</span><br>${esc(a.text)}</div><div class="acts">${a.done?'':B('ans',a.id,'답변 완료로 표시')}</div></div>`}
+const grp=(t,rows,none)=>`<div class="group"><h3>${t}</h3>${rows.join('')||`<p class="empty">${none}</p>`}</div>`;
+const sorted=()=>[...db.bookings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+function drawList(){$('#mlist').innerHTML=db.members.filter(m=>(m.name+m.phone+digits(m.phone)).includes(q)).map(mRow).join('')||'<p class="empty">찾는 회원이 없습니다.</p>'}
+function drawAdmin(){
+ const a=db.asks.filter(x=>!x.done).length,s=sorted();
+ $('#tabs').innerHTML=[['today','예약판'],['mem','회원'],['ask','문의'+(a?` ${a}`:'')]].map(([k,t])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${t}</button>`).join('');
+ const col=(t,l,none)=>`<section class="col"><h3>${t} <span>${l.length}</span></h3>${l.map(bRow).join('')||`<p class="empty">${none}</p>`}</section>`;
+ let h='';
+ if(tab==='today')h=`<div class="board">${col('확인 대기',s.filter(b=>b.st==='wait'),'새 예약이 없습니다.')}${col('확정',s.filter(b=>b.st==='ok'),'확정한 예약이 없습니다.')}${col('지난 기록',s.filter(b=>b.st==='done'||b.st==='off'),'방문 완료나 취소한 예약이 여기에 모입니다.')}</div>`;
+ if(tab==='mem')h=`<form class="form" id="memForm"><label><span>이름</span><input name="name" required maxlength="20" autocomplete="off"></label><label><span>전화번호</span><input name="phone" required maxlength="13" autocomplete="off"></label><label><span>이용 기한</span><input type="date" name="until" required value="${day(90)}"></label><label><span>횟수</span><input type="number" name="left" min="1" max="100" value="10" required></label><button class="btn">추가</button></form><div class="tools"><input id="q" aria-label="회원 찾기" placeholder="이름이나 전화번호로 찾기" value="${esc(q)}"></div><div id="mlist"></div>`;
+ if(tab==='ask')h=grp('받은 문의',db.asks.map(aRow),'받은 문의가 없습니다.');
+ $('#panel').innerHTML=h;if(tab==='mem')drawList();
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;say($('#adminMsg'),'');drawAdmin()}};
+$('#panel').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();drawList()}});
+$('#panel').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$('#adminMsg');
+ if(!f.name.value.trim()||!okPhone(f.phone.value))return say(m,'이름과 전화번호를 확인해 주세요.',1);
+ if(member(f.phone.value))return say(m,'이미 등록된 전화번호예요.',1);
+ const name=f.name.value.trim();db.members.unshift({id:++db.id,name,phone:fmt(f.phone.value),left:+f.left.value,until:f.until.value});q='';save();drawAdmin();say(m,name+' 회원을 추가했습니다.')});
+$('#panel').addEventListener('click',e=>{const x=e.target.closest('[data-act]');if(!x)return;const id=+x.dataset.id,act=x.dataset.act,b=db.bookings.find(v=>v.id===id),m=db.members.find(v=>v.id===id);let t='';
+ if(act==='ok'||act==='off'){b.st=act;t=`${b.name} 예약을 ${act==='ok'?'확정':'취소'}했습니다.`}
+ if(act==='done'){b.st='done';t=b.name+' 방문을 기록했습니다.';const k=member(b.phone);if(b.kind==='yoga'&&k&&k.left>0){k.left--;t+=` 회원권 1회를 차감해 ${k.left}회 남았습니다.`}}
+ if(act==='join'){db.members.unshift({id:++db.id,name:b.name,phone:b.phone,left:10,until:day(90)});t=b.name+' 회원을 10회권으로 등록했습니다.'}
+ if(act==='use'){m.left--;t=`${m.name} 회원이 ${m.left}회 남았습니다.`}
+ if(act==='renew'){m.left+=10;m.until=[m.until,day(90)].sort()[1];t=m.name+' 회원을 10회 연장했습니다.'}
+ if(act==='ans'){db.asks.find(v=>v.id===id).done=true;t='답변 완료로 표시했습니다.'}
+ save();drawAdmin();say($('#adminMsg'),t)});
+$('#reset').onclick=()=>{if(confirm('입력한 내용을 지우고 예시 자료로 되돌릴까요?')){db=seed();save();drawAdmin();drawBook()}};
+function view(ad){$('#site').hidden=ad;$('#admin').hidden=!ad;$('#nav').hidden=ad;$('#toSite').setAttribute('aria-pressed',!ad);$('#toAdmin').setAttribute('aria-pressed',ad);ad?drawAdmin():drawBook();scrollTo(0,0)}
+$('#toSite').onclick=()=>view(false);$('#toAdmin').onclick=()=>view(true);
+drawBook();
+</script>
+</body>
+</html>
